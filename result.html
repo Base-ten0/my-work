@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Election Results - Cameroon National Voting Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f5f5;
+        line-height: 1.6;
+        padding-bottom: 70px;
+    }
+
+    .navbar {
+        background: linear-gradient(135deg, #007a5e 0%, #ce1126 50%, #fcd116 100%);
+        color: white;
+        padding: 15px 0;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #007a5e;
+            font-size: 1.3em;
+        }
+
+        .candidate-card {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .candidate-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #007a5e;
+        }
+
+        .candidate-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .candidate-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .candidate-party, .candidate-position {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .vote-count {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #007a5e;
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 20px;
+            margin: 8px 0;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #007a5e, #28a745);
+            text-align: center;
+            color: white;
+            line-height: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: width 1s ease-in-out;
+        }
+
+        .winner-badge {
+            background: #ffd700;
+            color: #333;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 1em;
+        }
+
+        .results-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .total-votes {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007a5e;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #007a5e 0%, #ce1126 50%, #fcd116 100%);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9em;
+        }
+
+        .content-wrapper {
+            margin-bottom: 60px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar h1 {
+                font-size: 1.2em;
+            }
+
+            .container {
+                padding: 5px;
+                margin: 10px auto;
+            }
+
+            .candidate-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .candidate-image {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Election Results - Cameroon National Voting Platform</h1>
+        <div id="navbarLinks">
+            <!-- Dynamic content will be populated by JavaScript -->
+            <a href="#" onclick="logoutWithConfirmation()">Logout</a>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="section">
+                <h2>Election Results</h2>
+                
+                <div id="waitingMessage" class="no-results">
+                    <h3>Results Not Available</h3>
+                    <p>Results have not been published yet. Please check back later.</p>
+                </div>
+
+                <div id="resultsSection" style="display: none;">
+                    <div class="results-summary">
+                        <div class="total-votes" id="totalVotes">Total Votes: 0</div>
+                    </div>
+                    <div id="candidatesResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Cameroon National Voting Platform - Official Results
+    </div>
+
+    <script>
+        // Enhanced logout handler with role-based redirects
+        function handleLogout() {
+            const currentUser = localStorage.getItem("currentUser");
+            
+            if (!currentUser) {
+                window.location.href = "login.html";
+                return;
+            }
+            
+            const user = JSON.parse(currentUser);
+            localStorage.removeItem("currentUser");
+            
+            // Role-based redirect
+            if (user.role === "admin") {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "login.html";
+            }
+        }
+
+        // Global logout function for all pages
+        function logout() {
+            handleLogout();
+        }
+
+        // Enhanced logout with confirmation
+        function logoutWithConfirmation() {
+            const currentUser = localStorage.getItem("currentUser");
+            if (!currentUser) {
+                window.location.href = "login.html";
+                return;
+            }
+            
+            const user = JSON.parse(currentUser);
+            const userType = user.role === "admin" ? "Admin" : "Voter";
+            
+            if (confirm(`Are you sure you want to logout as ${userType}?`)) {
+                localStorage.removeItem("currentUser");
+                
+                if (user.role === "admin") {
+                    window.location.href = "admin.html";
+                } else {
+                    window.location.href = "login.html";
+                }
+            }
+        }
+
+        // Check if user is admin
+        function checkAdmin() {
+            const currentUser = localStorage.getItem("currentUser");
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                return user.role === "admin";
+            }
+            return false;
+        }
+
+        // Back to admin
+        function backToAdmin() {
+            window.location.href = "admin.html";
+        }
+
+        // Display results based on election
+        function displayResults() {
+            const elections = JSON.parse(localStorage.getItem("elections")) || [];
+            const publishedResults = JSON.parse(localStorage.getItem("publishedResults")) || {};
+            
+            // Find elections with published results
+            const electionsWithResults = elections.filter(election => 
+                publishedResults[election.id] && election.candidates && election.candidates.length > 0
+            );
+            
+            if (electionsWithResults.length === 0) {
+                document.getElementById("waitingMessage").style.display = "block";
+                document.getElementById("resultsSection").style.display = "none";
+                return;
+            }
+
+            document.getElementById("waitingMessage").style.display = "none";
+            document.getElementById("resultsSection").style.display = "block";
+
+            // Display results for the first published election (or add election selector)
+            const election = electionsWithResults[0]; // For now, show first published election
+            
+            const candidates = [...election.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            const totalVotes = candidates.reduce((sum, c) => sum + (c.votes || 0), 0);
+            
+            document.getElementById("totalVotes").textContent = `${election.name} - Total Votes: ${totalVotes}`;
+            
+            const container = document.getElementById("candidatesResults");
+            container.innerHTML = "";
+
+            candidates.forEach((candidate, index) => {
+                const percentage = totalVotes > 0 ? ((candidate.votes || 0) / totalVotes * 100) : 0;
+                const isWinner = index === 0 && candidate.votes > 0;
+
+                const candidateDiv = document.createElement("div");
+                candidateDiv.className = "candidate-card";
+                candidateDiv.innerHTML = `
+                    <img src="${candidate.image}" alt="${candidate.name}" class="candidate-image">
+                    <div class="candidate-info">
+                        <div>
+                            <span class="candidate-name">${candidate.name}</span>
+                            ${isWinner ? '<span class="winner-badge">WINNER</span>' : ''}
+                        </div>
+                        <div class="candidate-party">${candidate.party}</div>
+                        <div class="candidate-position">${candidate.position || 'Candidate'}</div>
+                        <div class="vote-count">${candidate.votes || 0} Votes</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${percentage}%">
+                                ${percentage.toFixed(1)}%
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(candidateDiv);
+            });
+        }
+
+        // Auto-refresh results every 5 seconds
+        setInterval(displayResults, 5000);
+
+        // Initialize
+        displayResults();
+    </script>
+</body>
+</html>

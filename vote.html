@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vote Page - Multi-Election System</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f6f9;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+    .navbar {
+        background: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Flag_of_Cameroon.svg') no-repeat center center;
+        background-size: cover;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-weight: bold;
+        font-size: 1.2em;
+        text-shadow: 2px 2px 4px rgba(3, 122, 38, 0.6);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(2, 154, 60, 0.2);
+    }
+    .navbar a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: normal;
+    }
+    .container {
+        padding: 20px;
+        max-width: 900px;
+        margin: auto;
+        margin-bottom: 80px;
+    }
+    h2 {
+        background: #078c1b;
+        color: white;
+        padding: 10px;
+        border-radius: 4px;
+    }
+    .election-selector {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .election-selector select {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    .candidate {
+        background: white;
+        padding: 15px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .candidate img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin-right: 15px;
+        object-fit: cover;
+    }
+    .candidate-info {
+        flex: 1;
+    }
+    .candidate-name {
+        font-weight: bold;
+        font-size: 1.1em;
+        color: #333;
+    }
+    .candidate-party {
+        color: #666;
+        margin-top: 3px;
+    }
+    .candidate-position {
+        color: #888;
+        font-size: 0.9em;
+    }
+    button {
+        background: #1e9e08;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    button:disabled {
+        background: rgba(19, 152, 7, 0.5);
+        cursor: not-allowed;
+    }
+    .no-elections {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+    .election-info {
+        background: #e8f5e8;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #1e9e08;
+    }
+    .voted-status {
+        background: #e3f2fd;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #2196f3;
+        text-align: center;
+    }
+    @media (max-width: 768px) {
+        .container {
+            padding: 10px;
+            margin: 0 10px;
+        }
+        .candidate {
+            flex-direction: column;
+            text-align: center;
+            padding: 15px;
+        }
+        .candidate img {
+            margin-right: 0;
+            margin-bottom: 10px;
+        }
+        button {
+            margin-left: 0;
+            margin-top: 10px;
+            width: 100%;
+        }
+        .navbar a {
+            display: block;
+            margin: 5px 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div class="navbar">
+        VOTE PAGE - Multi-Election System
+        <div>
+             <a href="result.html">View Results</a>
+             <a href="about.html">About</a>
+              <a href="#" onclick="logoutWithConfirmation()">Logout</a>
+        </div>
+    </div>
+
+<div class="container">
+    <h2>Choose Your Election & Candidate</h2>
+    
+    <div class="election-selector">
+        <label for="electionSelect"><strong>Select Election:</strong></label>
+        <select id="electionSelect" onchange="loadElectionCandidates()">
+            <option value="">-- Select an Election --</option>
+        </select>
+    </div>
+
+    <div id="electionInfo" class="election-info" style="display: none;">
+        <h3 id="electionTitle"></h3>
+        <p id="electionDetails"></p>
+    </div>
+
+    <div id="votedStatus" class="voted-status" style="display: none;">
+        <strong>You have already voted in this election!</strong><br>
+        <small>Thank you for participating in the democratic process.</small>
+    </div>
+
+    <div id="candidateList"></div>
+    
+    <div id="noElections" class="no-elections" style="display: none;">
+        <h3>No Active Elections</h3>
+        <p>There are currently no active elections available for voting.</p>
+    </div>
+</div>
+
+<div class="footer" style="position: fixed; bottom: 0; width: 100%; background: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Flag_of_Cameroon.svg') no-repeat center center; background-size: cover; color: white; text-align: center; padding: 15px; font-weight: bold; font-size: 1.2em; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">Proudly Serving Cameroon</div>
+
+    <script src="elections.js"></script>
+    <script>
+    // Check if user is logged in before loading vote page
+    function checkLoginStatus() {
+        const currentUser = localStorage.getItem("currentUser");
+        if (!currentUser) {
+            window.location.href = "login.html?redirect=vote";
+            return false;
+        }
+        return true;
+    }
+
+    function loadAvailableElections() {
+        if (!checkLoginStatus()) return;
+
+        const activeElections = electionManager.getActiveElections();
+        const select = document.getElementById("electionSelect");
+        
+        // Clear existing options except the first
+        select.innerHTML = '<option value="">-- Select an Election --</option>';
+        
+        if (activeElections.length === 0) {
+            document.getElementById("noElections").style.display = "block";
+            document.getElementById("electionInfo").style.display = "none";
+            document.getElementById("candidateList").innerHTML = "";
+            return;
+        }
+
+        activeElections.forEach(election => {
+            const option = document.createElement("option");
+            option.value = election.id;
+            option.textContent = election.name;
+            select.appendChild(option);
+        });
+
+        document.getElementById("noElections").style.display = "none";
+    }
+
+    function loadElectionCandidates() {
+        const electionId = document.getElementById("electionSelect").value;
+        if (!electionId) {
+            document.getElementById("electionInfo").style.display = "none";
+            document.getElementById("candidateList").innerHTML = "";
+            return;
+        }
+
+        const election = electionManager.getElectionById(electionId);
+        if (!election) return;
+
+        // Display election info
+        document.getElementById("electionTitle").textContent = election.name;
+        document.getElementById("electionDetails").textContent = 
+            `Type: ${election.type.toUpperCase()} | Status: ${election.status.toUpperCase()} | 
+             Period: ${new Date(election.startDate).toLocaleDateString()} - ${new Date(election.endDate).toLocaleDateString()}`;
+        document.getElementById("electionInfo").style.display = "block";
+
+        // Set as current election
+        electionManager.setCurrentElection(electionId);
+
+        // Check if user has voted
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        const hasVoted = electionManager.hasUserVotedInElection(currentUser.username, electionId);
+
+        const candidateList = document.getElementById("candidateList");
+        candidateList.innerHTML = "";
+
+        if (hasVoted) {
+            document.getElementById("votedStatus").style.display = "block";
+            return;
+        } else {
+            document.getElementById("votedStatus").style.display = "none";
+        }
+
+        const candidates = electionManager.getCandidatesForElection(electionId);
+        
+        if (candidates.length === 0) {
+            candidateList.innerHTML = '<div class="no-elections"><p>No candidates available for this election.</p></div>';
+            return;
+        }
+
+        candidates.forEach((candidate, index) => {
+            const candidateDiv = document.createElement("div");
+            candidateDiv.className = "candidate";
+            candidateDiv.innerHTML = `
+                <img src="${candidate.image}" alt="${candidate.name}">
+                <div class="candidate-info">
+                    <div class="candidate-name">${candidate.name}</div>
+                    <div class="candidate-party">${candidate.party}</div>
+                    <div class="candidate-position">${candidate.position || 'Candidate'}</div>
+                </div>
+                <button onclick="voteForCandidate('${electionId}', '${candidate.id}')">Vote</button>
+            `;
+            candidateList.appendChild(candidateDiv);
+        });
+    }
+
+    function voteForCandidate(electionId, candidateId) {
+        if (!electionId) {
+            alert("Please select an election first!");
+            return;
+        }
+
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        const election = electionManager.getElectionById(electionId);
+        const candidate = election.candidates.find(c => c.id === candidateId);
+
+        if (confirm(`Are you sure you want to vote for ${candidate.name} in the ${election.name}?`)) {
+            if (electionManager.addVoteToCandidate(electionId, candidateId)) {
+                electionManager.markUserVoted(currentUser.username, electionId);
+                
+                alert("Your vote has been recorded successfully!");
+                loadElectionCandidates(); // Refresh to show voted status
+            } else {
+                alert("Error recording your vote. Please try again.");
+            }
+        }
+    }
+
+    function logoutWithConfirmation() {
+        const currentUser = localStorage.getItem("currentUser");
+        if (!currentUser) {
+            window.location.href = "login.html";
+            return;
+        }
+        
+        const user = JSON.parse(currentUser);
+        const userType = user.role === "admin" ? "Admin" : "Voter";
+        
+        if (confirm(`Are you sure you want to logout as ${userType}?`)) {
+            localStorage.removeItem("currentUser");
+            window.location.href = "login.html";
+        }
+    }
+
+    // Initialize page
+    loadAvailableElections();
+    
+    // Listen for election deletion events from admin page
+    window.addEventListener('message', function(event) {
+        if (event.data && event.data.type === 'electionDeleted') {
+            loadAvailableElections(); // Refresh elections list
+        }
+    });
+    
+    // Also refresh elections periodically to ensure consistency
+    setInterval(loadAvailableElections, 5000); // Refresh every 5 seconds
+</script>
+
+</body>
+</html>

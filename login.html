@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameroon National Voting Platform - Login</title>
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        /* Enhanced responsive styles for login page */
+        :root {
+            --primary-color: #007a5e;
+            --secondary-color: #ce1126;
+            --accent-color: #fcd116;
+            --text-color: #333333;
+            --background-color: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #007a5e 0%, #ce1126 50%, #fcd116 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .login-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #007a5e 0%, #ce1126 50%, #fcd116 100%);
+            color: white;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Flag_of_Cameroon.svg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-section h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .welcome-section p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .features {
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        }
+
+        .feature::before {
+            content: '✓';
+            margin-right: 0.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .login-section {
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--background-color);
+        }
+
+        .form-container {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+            font-size: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="file"] {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #005a45;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                margin: 1rem;
+            }
+            
+            .welcome-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .welcome-section h1 {
+                font-size: 1.75rem;
+            }
+            
+            .login-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-container {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 0.5rem;
+            }
+            
+            .login-wrapper {
+                margin: 0.5rem;
+                border-radius: 10px;
+            }
+            
+            .welcome-section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .login-section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .form-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .form-header p {
+                font-size: 0.9rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Touch-friendly elements */
+        button,
+        input,
+        select,
+        textarea {
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* Loading states */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Error states */
+        .error {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Success states */
+        .success {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-wrapper">
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome to Cameroon National Voting Platform</h1>
+                    <p>Your voice matters in shaping the future of our nation.</p>
+                    <p>Join thousands of citizens in making democracy work for Cameroon.</p>
+                    
+                    <div class="features">
+                        <div class="feature">Secure and transparent voting</div>
+                        <div class="feature">Real-time results tracking</div>
+                        <div class="feature">Easy registration process</div>
+                        <div class="feature">Mobile-friendly interface</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Get Started</h2>
+                        <p>Login or create an account to participate in the democratic process</p>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab('login')">Login</div>
+                        <div class="tab" onclick="switchTab('register')">Register</div>
+                    </div>
+
+                    <div id="loginForm" class="tab-content active">
+                        <form onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label for="loginUsername">Username</label>
+                                <input type="text" id="loginUsername" required placeholder="Enter your username">
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" required placeholder="Enter your password">
+                            </div>
+                            <button type="submit" class="btn-primary">Login</button>
+                            <div style="text-align: center; margin-top: 1rem;">
+                                <a href="forgot-password.html" style="color: var(--primary-color); text-decoration: none;">Forgot Password?</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="registerForm" class="tab-content">
+                        <form onsubmit="handleRegister(event)">
+                            <div class="form-group">
+                                <label for="regFullName">Full Name</label>
+                                <input type="text" id="regFullName" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="regUsername">Username</label>
+                                <input type="text" id="regUsername" required placeholder="Create a unique username">
+                            </div>
+                            <div class="form-group">
+                                <label for="regEmail">Email Address</label>
+                                <input type="email" id="regEmail" required placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword">Password</label>
+                                <input type="password" id="regPassword" required placeholder="Create a password">
+                            </div>
+                            <div class="form-group">
+                                <label for="regIDPhoto">ID Card Photo</label>
+                                <input type="file" id="regIDPhoto" accept="image/*" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Create Account</button>
+                        </form>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>By proceeding, you agree to our <a href="#">Terms of Service</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced responsive JavaScript
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Form').classList.add('active');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            // Admin login
+            if (username === "Sebastien Otang" && password === "ogurang") {
+                localStorage.setItem("currentUser", JSON.stringify({ username: username, role: "admin" }));
+                window.location.href = "admin.html";
+                return;
+            }
+
+            // Regular user login
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const found = users.find(u => u.username === username && u.password === password);
+
+            if (found) {
+                localStorage.setItem("currentUser", JSON.stringify({ username: username, role: "user" }));
+                window.location.href = "logging.html";
+            } else {
+                alert("Invalid login details.");
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('regFullName').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const idPhoto = document.getElementById('regIDPhoto').files[0];
+
+            if (!idPhoto) {
+                alert("Please upload your ID card photo.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const users = JSON.parse(localStorage.getItem("users")) || [];
+                
+                if (users.find(u => u.username === username)) {
+                    alert("Username already exists. Please choose a different username.");
+                    return;
+                }
+                
+                users.push({ 
+                    fullName: fullName,
+                    username: username, 
+                    email: email,
+                    password: password, 
+                    idPhoto: e.target.result 
+                });
+                localStorage.setItem("users", JSON.stringify(users));
+                
+                localStorage.setItem("currentUser", JSON.stringify({ username: username, role: "user" }));
+                alert("Account created successfully!");
+                window.location.href = "logging.html";
+            };
+            reader.readAsDataURL(idPhoto);
+        }
+
+        // Check if already logged in
+        if (localStorage.getItem("currentUser")) {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if (user.role === "admin") {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "logging.html";
+            }
+        }
+    </script>
+</body>
+</html>
+</create_file>
